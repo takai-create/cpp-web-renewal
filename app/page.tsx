@@ -13,6 +13,28 @@ const { hero, philosophy, businessSection, numbers, news, cta } = content as {
   [key: string]: unknown;
 } & typeof content;
 
+type NewsItem = {
+  date: string;
+  tag: string;
+  title: string;
+  body?: string[];
+  link?: { text: string; href: string };
+};
+
+function renderNewsText(text: string, link?: NewsItem["link"]) {
+  if (!link || !text.includes(link.text)) return text;
+  const [before, ...rest] = text.split(link.text);
+  return (
+    <>
+      {before}
+      <a href={link.href} target="_blank" rel="noopener noreferrer">
+        {link.text}
+      </a>
+      {rest.join(link.text)}
+    </>
+  );
+}
+
 export default function HomeV2() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -206,13 +228,30 @@ export default function HomeV2() {
             <h2 className="v2-news-header__title">{news.title}</h2>
           </div>
           <ul className="v2-news-list">
-            {news.items.map((item, i) => (
-              <li key={i} className="v2-news-item">
-                <span className="v2-news-item__date">{item.date}</span>
-                <span className="v2-news-item__tag">{item.tag}</span>
-                <span className="v2-news-item__title">{item.title}</span>
-              </li>
-            ))}
+            {(news.items as NewsItem[]).map((item, i) =>
+              item.body ? (
+                <li key={i} className="v2-news-item v2-news-item--detail">
+                  <details className="v2-news-detail">
+                    <summary className="v2-news-detail__summary">
+                      <span className="v2-news-item__date">{item.date}</span>
+                      <span className="v2-news-item__tag">{item.tag}</span>
+                      <span className="v2-news-item__title">{item.title}</span>
+                    </summary>
+                    <div className="v2-news-detail__body">
+                      {item.body.map((para, j) => (
+                        <p key={j}>{renderNewsText(para, item.link)}</p>
+                      ))}
+                    </div>
+                  </details>
+                </li>
+              ) : (
+                <li key={i} className="v2-news-item">
+                  <span className="v2-news-item__date">{item.date}</span>
+                  <span className="v2-news-item__tag">{item.tag}</span>
+                  <span className="v2-news-item__title">{item.title}</span>
+                </li>
+              )
+            )}
           </ul>
         </div>
       </section>
