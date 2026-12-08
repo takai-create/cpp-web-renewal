@@ -779,6 +779,40 @@
   font-weight: 500;
 }
 
+/* News: 本文つき（見出しを押すと開く） */
+.v2-news-item--detail { display: block; padding: 0; }
+.v2-news-detail__summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.125rem 1.75rem 1.125rem 0;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+.v2-news-detail__summary::-webkit-details-marker { display: none; }
+.v2-news-detail__summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.125rem;
+  color: var(--v2-brand);
+}
+.v2-news-detail[open] > .v2-news-detail__summary::after { content: "−"; }
+.v2-news-detail__summary:hover .v2-news-item__title { color: var(--v2-brand); }
+.v2-news-detail__body {
+  padding: 0 0 1.25rem;
+  font-family: var(--v2-font);
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--v2-text-light);
+}
+.v2-news-detail__body p { margin: 0 0 0.875rem; white-space: pre-line; }
+.v2-news-detail__body p:last-child { margin-bottom: 0; }
+.v2-news-detail__body a { color: var(--v2-brand); text-decoration: underline; }
+
 /* ── CTA ── */
 .v2-cta {
   padding: 5rem 2.5rem;
@@ -987,6 +1021,8 @@
   .v2-cta { padding: 4rem 1.5rem; }
 
   .v2-news-item { flex-direction: column; gap: 0.4rem; }
+  .v2-news-item--detail { flex-direction: row; }
+  .v2-news-detail__summary { flex-direction: column; gap: 0.4rem; }
 
   .v2-footer__grid { grid-template-columns: 1fr; gap: 2rem; }
   .v2-footer__bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
