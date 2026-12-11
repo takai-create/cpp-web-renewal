@@ -29,11 +29,18 @@ export default function MeishiPage() {
 
     const fd = new FormData(el);
     const purposes = fd.getAll("purpose").map(String);
+    // どこから来たか（フォーム営業・広告・メールのURLに付けた utm_source / utm_campaign）を本文の末尾に添える
+    const q = new URLSearchParams(window.location.search);
+    const via = ["utm_source", "utm_medium", "utm_campaign"]
+      .map((k) => (q.get(k) ? `${k}=${q.get(k)!.slice(0, 60)}` : ""))
+      .filter(Boolean)
+      .join(" ");
     const message = [
       `${form.countLabel}: ${fd.get("count") || ""}`,
       `${form.purposeLabel}: ${purposes.length ? purposes.join("、") : "（未選択）"}`,
       `${form.whenLabel}: ${fd.get("when") || ""}`,
       `${form.messageLabel}: ${fd.get("detail") || "（なし）"}`,
+      `経路: ${via || "（なし）"}`,
     ].join("\n");
 
     const body = new FormData();
