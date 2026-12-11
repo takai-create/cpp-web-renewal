@@ -1,0 +1,334 @@
+/* ============================================
+   まるなげ名刺管理 LP（R-154）
+   フォームの見た目はお問い合わせページ（contact.css）を流用
+   ============================================ */
+
+.meishi-page {
+  background: var(--v2-bg);
+  font-family: var(--v2-font);
+  color: var(--v2-text);
+}
+.meishi-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── 最初に見える所 ── */
+.meishi-hero {
+  padding: 180px 0 100px;
+  background: var(--v2-bg-alt);
+  text-align: center;
+}
+/* サービス名（チラシ2枚目と同じ、黄色の地に青の文字） */
+.meishi-hero__name {
+  display: inline-block;
+  background: #ffeb00;
+  color: var(--v2-brand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 1.1rem;
+  border-radius: 6px;
+  margin: 0 0 1.25rem;
+}
+.meishi-hero__label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--v2-brand);
+  margin: 0 0 1rem;
+}
+.meishi-hero__title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--v2-dark);
+  margin: 0 0 1.5rem;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.meishi-hero__lead {
+  font-size: 1.0625rem;
+  line-height: 2;
+  max-width: 640px;
+  margin: 0 auto 2.25rem;
+  text-align: left;
+}
+.meishi-hero__note {
+  font-size: 0.875rem;
+  color: var(--v2-text-light);
+  margin: 1rem 0 0;
+}
+
+/* ── ボタン ── */
+.meishi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 2.5rem;
+  border-radius: 999px;
+  background: var(--v2-brand);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.meishi-btn:hover {
+  background: var(--v2-brand-dark);
+}
+.meishi-btn--light {
+  background: #fff;
+  color: var(--v2-brand);
+}
+.meishi-btn--light:hover {
+  background: #eef3fa;
+}
+
+/* ── 各区画 ── */
+.meishi-section {
+  padding: 88px 0;
+}
+.meishi-section--alt {
+  background: var(--v2-bg-alt);
+}
+.meishi-h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--v2-dark);
+  text-align: center;
+  margin: 0 0 2.5rem;
+}
+
+.meishi-problems {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 640px;
+  display: grid;
+  gap: 12px;
+}
+.meishi-problems li {
+  background: #fff;
+  border: 1px solid var(--v2-border);
+  border-radius: 8px;
+  padding: 16px 20px 16px 44px;
+  position: relative;
+  line-height: 1.7;
+}
+.meishi-problems li::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--v2-brand);
+}
+
+.meishi-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.meishi-card {
+  border: 1px solid var(--v2-border);
+  border-radius: 12px;
+  padding: 28px;
+}
+.meishi-card__num,
+.meishi-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--v2-brand-light);
+  color: var(--v2-brand);
+  font-weight: 700;
+}
+.meishi-card__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--v2-dark);
+  margin: 12px 0 8px;
+}
+.meishi-card__text {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.meishi-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 680px;
+  display: grid;
+  gap: 16px;
+}
+.meishi-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+.meishi-step__num {
+  flex: 0 0 auto;
+}
+.meishi-step__title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--v2-dark);
+  margin: 4px 0 6px;
+}
+.meishi-step__text {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.meishi-notes {
+  margin: 0 auto;
+  max-width: 680px;
+  display: grid;
+  gap: 20px;
+}
+.meishi-note {
+  border-left: 4px solid var(--v2-brand);
+  padding: 4px 0 4px 20px;
+}
+.meishi-note dt {
+  font-weight: 700;
+  color: var(--v2-dark);
+  margin-bottom: 6px;
+}
+.meishi-note dd {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.meishi-faq {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+.meishi-faq__item {
+  background: #fff;
+  border: 1px solid var(--v2-border);
+  border-radius: 8px;
+  padding: 0 20px;
+}
+.meishi-faq__item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--v2-dark);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+.meishi-faq__item p {
+  margin: 0 0 16px;
+  line-height: 1.8;
+}
+
+.meishi-form-lead {
+  text-align: center;
+  margin: -1.5rem 0 2.5rem;
+  color: var(--v2-text-light);
+}
+.meishi-fieldset {
+  border: 0;
+  padding: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+.meishi-checks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+.meishi-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.meishi-check input {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── いちばん下 ── */
+.meishi-closing {
+  padding: 80px 0;
+  background: var(--v2-brand);
+  text-align: center;
+}
+.meishi-closing__title {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .meishi-hero { padding: 130px 0 72px; }
+  .meishi-hero__title { font-size: 2.125rem; }
+  .meishi-hero__lead { font-size: 1rem; }
+  .meishi-section { padding: 64px 0; }
+  .meishi-h2 { font-size: 1.375rem; }
+  .meishi-cards { grid-template-columns: 1fr; }
+  .meishi-checks { grid-template-columns: 1fr; }
+  .meishi-btn { width: 100%; padding: 0 1rem; }
+  .meishi-closing__title { font-size: 1.25rem; }
+  .meishi-hero__name { font-size: 1.25rem; }
+}
+
+/* ── データにしたあと（チラシ2枚目の青い地） ── */
+.meishi-section--brand {
+  background: var(--v2-brand);
+}
+.meishi-section--brand .meishi-h2 {
+  color: #fff;
+}
+.meishi-after__lead {
+  color: #fff;
+  line-height: 2;
+  max-width: 640px;
+  margin: -1rem auto 2.5rem;
+}
+.meishi-after {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.meishi-after__item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 24px;
+}
+.meishi-after__tag {
+  display: inline-block;
+  background: #ffeb00;
+  color: var(--v2-brand);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.2rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 767px) {
+  .meishi-after { grid-template-columns: 1fr; }
+}
