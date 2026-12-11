@@ -8,7 +8,7 @@ import meishi from "../../data/meishi.json";
 
 // 送信先はお問い合わせページと同じ（Google Apps Script）。種別 meishi で届く。
 const FORM_ACTION = content.contactPage.formAction;
-const { hero, problems, features, steps, notes, faq, form, closing } = meishi;
+const { hero, problems, features, after, steps, notes, faq, form, closing } = meishi;
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -89,6 +89,7 @@ export default function MeishiPage() {
       {/* 最初に見える所 */}
       <section className="meishi-hero">
         <div className="meishi-inner">
+          <p className="meishi-hero__name">{hero.name}</p>
           <p className="meishi-hero__label">{hero.label}</p>
           <h1 className="meishi-hero__title">{hero.title}</h1>
           <p className="meishi-hero__lead">{hero.lead}</p>
@@ -124,6 +125,23 @@ export default function MeishiPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* データにしたあと（チラシ2枚目の「顧客の見える化／営業施策の分業化・集中化」） */}
+      <section className="meishi-section meishi-section--brand">
+        <div className="meishi-inner">
+          <h2 className="meishi-h2">{after.title}</h2>
+          <p className="meishi-after__lead">{after.lead}</p>
+          <ul className="meishi-after">
+            {after.items.map((a) => (
+              <li key={a.tag} className="meishi-after__item">
+                <span className="meishi-after__tag">{a.tag}</span>
+                <h3 className="meishi-card__title">{a.title}</h3>
+                <p className="meishi-card__text">{a.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
