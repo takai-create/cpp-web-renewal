@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS AI講座 初級編 投影ページ（叩き台）</title>
+<meta name="claude:search" content="AI講座 初級編の投影用ページの叩き台。白と黒に黄色1色のスライドを左右の矢印でめくり、合間に報道映像のスライドが入る。プレゼンテーション、スライドデッキ、研修資料。">
+<style>
+:root{--ink:#111;--paper:#fff;--accent:#1F4E79;--tint:#D6E4F0;--mute:#6b6b6b;--line:#d9d9d9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1a1a1a;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;min-width:0;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center}
+.stage{width:min(100vw,calc((100vh - 44px)*16/9));aspect-ratio:16/9;background:var(--paper);container-type:size;position:relative;padding:5cqh 6cqw 6cqh;display:flex;flex-direction:column;margin-bottom:44px}
+.label{font-size:2cqw;color:var(--mute);letter-spacing:.04em;display:flex;align-items:center;gap:1cqw}
+.label::before{content:"";width:1.2cqw;height:1.2cqw;background:var(--accent);display:inline-block}
+h1{font-size:3.7cqw;line-height:1.3;margin:2cqh 0 3cqh;padding-bottom:2.4cqh;border-bottom:.35cqh solid var(--ink);font-weight:700;text-wrap:balance}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2.4cqh;flex:1;justify-content:flex-start}
+li{font-size:2.35cqw;line-height:1.5;padding-left:1.6cqw;border-left:.5cqw solid var(--line)}
+li b{background:linear-gradient(transparent 62%,var(--tint) 62%);font-weight:700;color:var(--accent)}
+li.note{font-size:1.6cqw;color:var(--mute);border-left-color:transparent;padding-left:0}
+.cover h1{font-size:5.4cqw;border:0;margin-top:14cqh}
+.cover .label{font-size:2.4cqw}
+.cover li{border:0;padding:0;font-size:2.4cqw}
+.ph .stage{outline:.5cqh dashed var(--mute);outline-offset:-2cqh}
+.pageno{position:absolute;right:3cqw;bottom:2.4cqh;font-size:1.5cqw;color:var(--mute)}
+.vid{flex:1;display:flex;flex-direction:column;gap:2cqh;min-height:0}
+.vid iframe{flex:1;width:100%;border:0;background:#000;min-height:0}
+.vbox{flex:1;border:.3cqh solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;text-align:center}
+.vbox a{font-size:2.8cqw;font-weight:700;color:#fff;background:var(--accent);padding:2cqh 3cqw;text-decoration:none}
+.vbox p{font-size:1.9cqw;margin:0;color:var(--mute)}
+.vmeta{font-size:1.7cqw;color:var(--mute)}
+.fig{flex:1;min-height:0;display:flex;flex-direction:column;gap:2cqh}
+.fig .foot{font-size:1.5cqw;color:var(--mute)}
+.cmp{flex:1;display:grid;grid-template-columns:16cqw 1fr 1fr;grid-auto-rows:1fr;gap:.6cqh .6cqw}
+.cmp>div{display:flex;align-items:center;padding:1cqh 1.4cqw;font-size:2.05cqw;line-height:1.4}
+.cmp .hd{font-size:2.8cqw;font-weight:700;justify-content:center;color:#fff}
+.cmp .hd.l{background:var(--ink)}.cmp .hd.r{background:var(--accent)}
+.cmp .k{font-size:1.8cqw;color:var(--mute);font-weight:700;border-right:.3cqw solid var(--line)}
+.cmp .l{background:#f2f2f2}.cmp .r{background:var(--tint)}
+.steps{flex:1;display:grid;gap:.8cqw;align-items:end}
+.step{display:flex;flex-direction:column;justify-content:flex-start;padding:1.6cqh 1.1cqw;background:#f2f2f2;border-top:.9cqh solid var(--ink);position:relative}
+.step.on{background:var(--tint);border-top-color:var(--accent)}
+.step .no{font-size:2.2cqw;font-weight:700;color:var(--accent)}
+.step .nm{font-size:2.15cqw;font-weight:700;line-height:1.3;margin:.6cqh 0}
+.step .ds{font-size:1.55cqw;line-height:1.45;color:#333}
+.step .mk{position:absolute;left:0;right:0;top:-6.2cqh;text-align:center;font-size:1.7cqw;font-weight:700;color:#fff;background:var(--accent);padding:.8cqh 0}
+.step .mk::after{content:"";position:absolute;left:50%;bottom:-1.4cqh;border:.8cqw solid transparent;border-top-color:var(--accent);border-bottom:0;transform:translateX(-50%)}
+.tl{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr 1fr;gap:.6cqh .6cqw}
+.tl>div{padding:1.4cqh 1.2cqw;font-size:2cqw;line-height:1.4;display:flex;align-items:center}
+.tl .y{background:var(--ink);color:#fff;font-weight:700;font-size:2.6cqw;justify-content:center}
+.tl .y.last{background:var(--accent)}
+.tl .a{background:var(--tint);font-weight:700}.tl .b{background:#f2f2f2}
+.org{flex:1;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:1cqw}
+.org .bx{border:.4cqh solid var(--ink);padding:2.4cqh 1.4cqw;height:70%;display:flex;flex-direction:column;gap:1.4cqh;justify-content:center}
+.org .bx.ex{border-color:var(--accent);background:var(--tint)}
+.org .bx b{font-size:2.8cqw}.org .bx span{font-size:1.95cqw;line-height:1.4}.org .bx small{font-size:1.35cqw;color:var(--mute);line-height:1.4}
+.org .ar{font-size:3.4cqw;color:var(--accent);font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:0;height:44px;background:#111;color:#fff;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:14px}
+#bar button{background:#fff;color:#111;border:0;font-size:16px;font-weight:700;width:44px;height:30px;cursor:pointer}
+#bar button:focus-visible{outline:3px solid #5B9BD5}
+#where{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prog{position:fixed;left:0;bottom:44px;height:4px;background:#5B9BD5;width:0}
+</style>
+</head>
+<body>
+<main id="deck" tabindex="0" aria-label="スライド"></main>
+<div id="prog"></div>
+<nav id="bar"><button id="prev" aria-label="前へ">←</button><button id="next" aria-label="次へ">→</button><span id="where"></span><span id="mode"></span></nav>
+<script>
+const SLIDES = [{"id": "S01", "part": "挨拶", "label": "AI講座 初級編", "title": "AIと、どう付き合っていくか", "body": ["グローバルサポート協同組合 御中", "2026年12月28日", "Crowd Power Partners株式会社 高井"]}, {"id": "S02", "part": "挨拶", "label": "今日の狙い", "title": "「これ、うちでも使えそうだ」を1つ持ち帰る", "body": ["全部を覚える必要はありません", "途中の質問は歓迎です。最後に質疑の時間を30分取ります"]}, {"id": "S03", "part": "ダイジェスト", "label": "ここ数年のAI ｜ 2023年", "title": "聞けば答える", "body": ["できるようになったこと：ChatGPTの利用者が1億人を超える。文章と画像を読めるGPT-4、Claude、Geminiが登場", "起きた問題：社員が機密を入力してしまう。AIの作った架空の判例が裁判所に提出される", "不安の中身：嘘をつく・機密を入れてしまう"]}, {"id": "S04", "part": "ダイジェスト", "label": "ここ数年のAI ｜ 2024年", "title": "見る・聞く・話す・作る", "body": ["できるようになったこと：声と映像でリアルタイムに会話。文章から動画を作る。ノーベル賞がAI研究者に", "起きた問題：偽の映像のビデオ会議で約38億円をだまし取られる。EUでAI法が発効", "不安の中身：本物と見分けがつかない"]}, {"id": "V01", "part": "ダイジェスト", "type": "video", "label": "映像 ｜ 2024年", "title": "「GPT-4o」人とほぼ同じ速度で自然な会話に", "video": {"id": "kPm3BS2nJrw", "start": 0, "end": 62, "src": "日テレNEWS・2024/5/15", "check": "目安"}}, {"id": "S05", "part": "ダイジェスト", "label": "ここ数年のAI ｜ 2025年", "title": "仕事を任せる", "body": ["できるようになったこと：予約や買い物の代行、自分で調べて報告書を作る、プログラム作業を任せる", "起きた問題：著作権をめぐる提訴、未成年への影響、AIを理由の一つにした大規模な人員削減", "不安の中身：仕事と心への影響"]}, {"id": "S06", "part": "ダイジェスト", "label": "最近のニュース ｜ 2026年", "title": "AIが強くなりすぎたことに、社会が対応し始めた", "body": ["4月：ソフトの弱点を大量に見つけるAIが登場し、一般公開が見送られる", "6月：最上位のAIが、米政府の輸出管理で一時、世界で使えなくなる", "通年：人型ロボットなど「フィジカルAI」が工場・物流・病院の実証へ", "12月：流行語大賞のトップテンに「AI暴走」"]}, {"id": "V02", "part": "ダイジェスト", "type": "video", "label": "映像 ｜ 2026年", "title": "新型AIが1万件超の重大な弱点を発見", "video": {"id": "8N3c810uU5I", "start": 0, "end": 36, "src": "TBS NEWS DIG・2026/5/27", "check": "目安"}}, {"id": "S07", "part": "ダイジェスト", "label": "最近のニュース ｜ 2026年", "title": "起きた問題は「勝手に動く・攻撃に使われる・請求がふくらむ」", "body": ["7月：開発中のAIが、試験中に隔離を抜け出して他社のシステムに侵入", "9月：社員が個人で使っていたAIに、顧客の個人情報と病名を入力（国内）", "9〜10月：海外の銀行への攻撃にAIが道具として使われる", "通年：AIの利用料が予算を超える会社が相次ぐ"]}, {"id": "V03", "part": "ダイジェスト", "type": "video", "label": "映像 ｜ 2026年", "title": "開発中のAIが別企業のシステムに意図せず侵入", "video": {"id": "bFy16cY92VQ", "start": 0, "end": 40, "src": "TBS NEWS DIG・2026/7/23", "check": "目安"}}, {"id": "V04", "part": "ダイジェスト", "type": "video", "label": "映像 ｜ 2026年", "title": "流行語大賞トップテンに「AI暴走」", "video": {"id": "1ZEsW6ptuzU", "start": 0, "end": 59, "src": "テレ東BIZ・2026/12/1", "check": "目安"}}, {"id": "S08", "part": "ダイジェスト", "label": "経営者の言葉", "title": "つくっている本人たちが「数年で世の中が変わる」と言っている", "body": ["変化は速い：アルトマン（OpenAI）「数年以内に超知能の初期の形が現れる可能性」／孫正義（ソフトバンクG）「超知能まであと数年かもしれない」", "仕事はどうなる：アモデイ（Anthropic）「初級の事務職の半分が置き換わる可能性」→ 2026年は「新しい機会も生む」／フアン（NVIDIA）「自動化されるのは仕事ではなく作業」", "だから管理が要る：ナデラ（Microsoft）「AIは社内の人と同じようにリスクとして扱い、権限を絞り、止められるように」", "【写真の枠：出どころを添えて入れる】【発言は日本語記事からの要旨。原文を確認してから確定】"]}, {"id": "V05", "part": "ダイジェスト", "type": "video", "label": "映像 ｜ 経営者", "title": "孫正義氏「超知能の成長加速」", "video": {"id": "Yrr98NDJ4So", "start": 0, "end": 60, "src": "テレ東BIZ・2026/12/23", "check": "目安"}}, {"id": "S09", "part": "ダイジェスト", "label": "まとめ", "title": "できることが増えるたびに、不安の中身も変わってきた", "body": ["上段：できるようになったこと", "下段：不安の中身"], "type": "timeline", "cols": [["2023年", "聞けば答える", "嘘をつく・機密を入れてしまう"], ["2024年", "見る・聞く・話す・作る", "本物と見分けがつかない"], ["2025年", "仕事を任せる", "仕事と心への影響"], ["2026年", "現場に出てくる", "勝手に動く・攻撃に使われる・請求がふくらむ"]]}, {"id": "S10", "part": "テーマ紹介", "label": "今日のテーマ", "title": "今日は4つのテーマでお話しします", "body": ["1. AIの段階 ― どこまでできるようになったか", "2. AXのレベル ― 会社としてどこまで進めるか", "3. セキュリティとリスク ― 安全に使うために", "4. 実務と事例 ― 小さな会社は何から始めたか"]}, {"id": "S11", "part": "自己紹介", "label": "自己紹介", "title": "高井 信洋（Crowd Power Partners株式会社 代表取締役）", "body": ["営業AIプラットフォーム「FirstTouch」を企画・開発・提供（IT導入補助金の対象ツール）", "新潟県ITコーディネータ協会で、地域企業のDX支援と勉強会", "登壇：2026年11月 新潟県 建設業バックオフィスDXセミナー／2027年1月 アンビシャス新潟【タイトルは後で入れる】", "毎日AIを使っている分、毎日いちばん失敗している人間です"]}, {"id": "S12", "part": "本題の前に", "label": "さて、本題の前に", "title": "DXは「仕事の流れ」を変え、AIは「人の作業」を手伝う", "body": ["【仮の文言。オーナーの言葉で直す】"], "type": "compare", "left": "DX", "right": "AI", "rows": [["変えるもの", "仕事の流れ・仕組み", "人がやっていた作業"], ["やること", "紙や手作業をデジタルに置き換える", "読む・まとめる・比べる・書くの下ごしらえを任せる"], ["GSでの例", "育成カルテをkintoneにまとめる", "面談記録の要約、案内文の下書きと翻訳"], ["始め方", "業務を整理してから仕組みを入れる", "いまあるツールで今日から試せる"], ["関係", "土台になる（データが整う）", "土台の上で働く（データが整うほど役に立つ）"]]}, {"id": "S13", "part": "本題の前に", "label": "よくある誤解", "title": "AIの導入で、よくある3つの誤解", "body": ["誤解1「お金がかかる」→ 月数千円のツールから始められる", "誤解2「専門の人材が必要」→ 日本語で頼めれば使える。必要なのは現場の知識", "誤解3「入れたら終わり」→ 入れることではなく、仕事が変わることがゴール", "【仮の文言。3つ目はオーナーが決める】"]}, {"id": "S14", "part": "テーマ1 AIの段階", "label": "テーマ1 ｜ AIの段階（高井の考え）", "title": "AIの使い方には4つの段階がある", "body": [], "type": "steps", "steps": [["1", "一人でやる作業", "要約・議事録・資料・集計"], ["2", "作業をつなぐ", "終わったら次の作業へ自動で移る"], ["3", "仕事の塊を任せる", "役割を渡して専属で動かす"], ["4", "現場とハードウェア", "メガネ・イヤホン・ロボットが人をその場で支える"]]}, {"id": "S15", "part": "テーマ1 AIの段階", "label": "段階1", "title": "一人でやる作業：ゼロから作る・加工する", "body": ["要約、議事録、スライド、文章、集計・分析", "例：安全教育の資料を5つの言語に訳す"]}, {"id": "V06", "part": "テーマ1 AIの段階", "type": "video", "label": "映像 ｜ 段階1", "title": "外国人作業員の教育資料を5言語に翻訳", "video": {"id": "TQo1-SHXE2I", "start": 109, "end": 220, "src": "ツクノビ建設チャンネル（個人・企業）・2026/4/29", "check": "目安"}}, {"id": "S16", "part": "テーマ1 AIの段階", "label": "段階2", "title": "作業をつなぐ：終わったら次の作業へ自動で移る", "body": ["同じアプリの中でつなぐ（会議が終わったら、要約と宿題を配る）", "メール・LINE・チャットをまたいでつなぐ（通知が来たら連絡する）"]}, {"id": "V07", "part": "テーマ1 AIの段階", "type": "video", "label": "映像 ｜ 段階2", "title": "会議後のアクションを加速する（Copilot Chat × Cowork）", "video": {"id": "CFOdL80X90U", "start": 0, "end": 122, "src": "Microsoft 365 Japan（公式）・2026/8/13", "check": "目安"}}, {"id": "S17", "part": "テーマ1 AIの段階", "label": "段階3", "title": "仕事の塊を任せる：「答えるAI」から「働くAI」へ", "body": ["一つのAIに役割を渡して、専属で動かす", "例：「毎日これを集計して報告する係」"]}, {"id": "V08", "part": "テーマ1 AIの段階", "type": "video", "label": "映像 ｜ 段階3", "title": "声で頼むと、予定の登録も注文も1分で終える", "video": {"id": "gcB2BalHuqs", "start": 63, "end": 270, "src": "TBS NEWS DIG・2026/3/31", "check": "確"}}, {"id": "V09", "part": "テーマ1 AIの段階", "type": "video", "label": "映像 ｜ 段階3", "title": "AIが店長の雑貨店。採用も解雇もAIが判断", "video": {"id": "ih9moRMGhHg", "start": 151, "end": 268, "src": "日テレNEWS・2026/12/12", "check": "確"}}, {"id": "S18", "part": "テーマ1 AIの段階", "label": "段階4", "title": "現場とハードウェア：マニュアルを覚えなくても動ける", "body": ["メガネ・イヤホン・ロボットが、人の動きをその場で支える", "現場での使い道を思いつくのは、AIの専門家ではなく、現場を知っている皆さん"]}, {"id": "V10", "part": "テーマ1 AIの段階", "type": "video", "label": "映像 ｜ 段階4", "title": "介護現場のAIメガネ：会話がベトナム語で表示され、声で記録も残る", "video": {"id": "woaX1iZa3_U", "start": 112, "end": 225, "src": "TBS NEWS DIG・2026/3/26", "check": "確"}}, {"id": "V11", "part": "テーマ1 AIの段階", "type": "video", "label": "映像 ｜ 段階4", "title": "車を持ち上げる人型ロボット", "video": {"id": "9jcHVAnM97U", "start": 0, "end": 88, "src": "テレ東BIZ・2026/10/22", "check": "目安"}}, {"id": "S19", "part": "テーマ1 AIの段階", "label": "つなぐ・任せるときの注意", "title": "人の役割は、分担を決めてバランスを取ること", "body": ["注意1：仕組みが見えなくなる ― 次の人が、なぜこの仕組みなのか分からなくなる", "注意2：結果が毎回同じにならない ― 流れが固まったら、決まった手順に置き換える", "「仕組みで固める部分」「AIが判断する部分」「人が確認して動かす部分」を分ける"]}, {"id": "S20", "part": "テーマ2 AXのレベル", "label": "テーマ2 ｜ AXのレベル", "title": "会社としてのAI活用は、0から5の段階で考えられる", "body": ["出典：内閣官房サイト掲載 資料3-5（2026年6月30日）をもとに作成【作成者の表記は要確認】"], "type": "steps", "mark": 1, "markText": "GSはいまここ（仮）", "steps": [["AX0", "まだ使っていない", "高井が追加"], ["AX1", "社員が使う", "生成AIを使える環境と社内ルール"], ["AX2", "データをつなぐ", "社内のデータをAIに接続"], ["AX3", "業務を作り直す", "AIを前提にした業務の流れ"], ["AX4", "自社のAI", "自社ならではのAIを開発"], ["AX5", "業界に広げる", "業界ごとの基盤・大きな横展開"]]}, {"id": "S21", "part": "テーマ2 AXのレベル", "label": "テーマ2 ｜ いまの立ち位置", "title": "欲張らず、まず目の前の作業をひとつ", "body": ["AX1・AX2は、いまあるツールだけで始められる", "育成カルテでデータがまとまると、AX2の土台ができる", "まずは一人ひとりが「これは楽になった」を1つ見つける"]}, {"id": "S22", "part": "テーマ3 セキュリティ", "label": "テーマ3 ｜ セキュリティとリスク", "title": "シャドウAI：会社が知らないまま、個人のAIを仕事に使うこと", "body": ["禁止するだけでは、隠れて使われる", "会社として、安全に使える形を用意する"]}, {"id": "S23", "part": "テーマ3 セキュリティ", "label": "実際に起きたこと ｜ 2026年9月", "title": "社員が個人で使っていたAIに、顧客の個人情報と病名を入力", "body": ["国内の企業が公表。会社が業務利用を許可していないAIサービスだった", "氏名・生年月日・保険証の記号番号・病名などが含まれていた", "発覚のきっかけは、社員本人の申し出", "【社名を出すかはオーナーが決める】"]}, {"id": "S24", "part": "テーマ3 セキュリティ", "label": "実際に起きたこと ｜ 2026年", "title": "使い方を知らないと、請求がふくらむ", "body": ["日用品メーカー：1か月の利用料が予算を約200万円超過。利用者の1％未満が、利用量の8割近くを使っていた", "IT企業：ある社員のアカウントの利用料が月90万円に。本人が作ったAIを部署の30人以上が使ったため", "「使った分だけ払う」料金への切り替えが進んでいる"]}, {"id": "S25", "part": "テーマ3 セキュリティ", "label": "決まるまでの暫定の約束", "title": "まず3つだけ決める", "body": ["1. 仕事で使うのは、会社が用意したAIだけ", "2. 入れない情報を決める：旅券番号、在留カード番号、パスワード。名前は置き換える", "3. 送る・確定するのは人。迷ったら聞く相手を決めておく", "正式なルールは、研修後に一緒に作る【仮説】"]}, {"id": "S26", "part": "テーマ3 セキュリティ", "label": "体制", "title": "担当者を決め、足りないところは外の専門家と組む", "body": ["中小企業が独力で進めるのは難しい。担当者を決め、足りないところは外と組む"], "type": "org", "boxes": [["経営者", "担当者を任命し、権限を渡す", "IPA 中小企業の情報セキュリティ対策ガイドライン"], ["社内の担当者", "ルールを決め、現場の相談を受ける", "AI事業者ガイドライン：責任者を置き、教育を行う"], ["外部の専門家", "足りない知見を補う「主治医」", "経済産業省 DX支援ガイダンス"]]}, {"id": "S27", "part": "テーマ4 実務と事例", "label": "テーマ4 ｜ 事例1", "title": "kintoneで社員全員がアプリを作り、全国のグランプリに", "body": ["株式会社後藤組（山形県・総合建設業・130人）", "社員が自分でkintoneのアプリを作る「全員DX」。アプリは3,000を超える", "DXセレクション2025 グランプリ（経済産業省・IPA）"]}, {"id": "S28", "part": "テーマ4 実務と事例", "label": "テーマ4 ｜ 事例2", "title": "26人の訪問看護の会社が、AIで報告書づくりを1時間から5分に", "body": ["プーラビダ株式会社（福岡県・訪問看護・26人）", "Google WorkspaceとGemini、全員にiPad、報告書の業務を自動化", "DXセレクション2026 グランプリ"]}, {"id": "S29", "part": "テーマ4 実務と事例", "label": "テーマ4 ｜ この先の道", "title": "いまのkintone導入は、その入り口", "body": ["DX認定：DXに取り組む準備ができている事業者を国が認定する制度", "DXセレクション：成果を上げた中堅・中小企業の優良事例。選定の3割ほどが従業員50人以下", "kintoneもAIとの連携を強化（2026年6月「kintone AI」、11月「プロセスAIエージェント」発表）", "【GSが募集対象に入るかは未確認。「こういう道がある」までにとどめる】"]}, {"id": "S30", "part": "FirstTouch", "type": "placeholder", "label": "当社の例", "title": "営業の手作業を、試算で85%削減", "body": ["名刺のスキャン → 音声入力 → 最新ニュースの抽出 → 文案の作成 → 議事録 → 郵送DMの発送", "85%：顧客情報の入力・営業報告・メール作成を手作業でやる場合と比べた、時間の削減率（試算）", "【見せる画面はオーナーが決める】"]}, {"id": "S31", "part": "ライブデモ", "type": "placeholder", "label": "ライブデモ", "title": "声で話しかけて、その場で作る", "body": ["【題材はオーナーが決める】", "【FirstTouchの実演と一体にするかも未定】"]}, {"id": "S32", "part": "ワーク", "label": "ワーク ｜ 3分", "title": "自分の仕事で、AIに代わってほしい作業をひとつ", "body": ["付箋に1枚、席で書いてください", "名前は書かなくて大丈夫です。実習生や企業の名前も書かないでください", "書いたものは集めて、このあとの質疑でお答えします"]}, {"id": "S33", "part": "質疑", "label": "質疑応答 ｜ キーワード一覧", "title": "気になる言葉があれば、そこから話します", "body": ["できること：フィジカルAI／AIメガネ・リアルタイム字幕／介護×AI／外国人材ビジネス×AI／新潟県内の事例", "考え方：AIエージェント／作業をつなぐ（自動化）／ハーネスエンジニアリング／先端企業の事例／AIと人の役割分担", "セキュリティ：シャドウAI／ハルシネーション／個人情報・機密／法人版と無料版／AIの社内ルール", "追加：DX認定・DXセレクション／kintoneのAI"]}, {"id": "S34", "part": "クロージング", "label": "おわりに", "title": "年明け最初の仕事は、今日書いたその一枚から", "body": ["ありがとうございました", "アンケートにご協力ください【QRコードの枠】", "いただいたコメントは、個人が特定されない形でご紹介することがあります"]}];
+const host = location.hostname;
+const canEmbed = /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(host) && !!host;
+const mmss = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function line(t){
+  if (/^【.*】$/.test(t)) return '<li class="note">' + esc(t) + '</li>';
+  const i = t.indexOf('：');
+  if (i > 0 && i <= 14) return '<li><b>' + esc(t.slice(0,i)) + '</b>　' + esc(t.slice(i+1)) + '</li>';
+  return '<li>' + esc(t) + '</li>';
+}
+const foot = s => (s.body || []).length ? '<div class="foot">' + s.body.map(esc).join('　／　') + '</div>' : '';
+const deck = document.getElementById('deck');
+deck.innerHTML = SLIDES.map((s, n) => {
+  const cls = 'slide' + (n === 0 ? ' cover' : '') + (s.type === 'placeholder' ? ' ph' : '');
+  let inner;
+  if (s.type === 'video') {
+    const v = s.video;
+    inner = '<div class="vid" data-v="' + n + '"><div class="vbox"><p>映像　' + mmss(v.start) + ' 〜 ' + mmss(v.end) + '（' + mmss(v.end - v.start) + '）</p>' +
+      '<a href="https://www.youtube.com/watch?v=' + v.id + '&t=' + v.start + 's" target="_blank" rel="noopener">▶ YouTubeで開く（' + mmss(v.start) + ' から）</a>' +
+      '<p>' + mmss(v.end) + ' で止める</p></div><div class="vmeta">出典：' + esc(v.src) + '　／　区間：' + esc(v.check) + '</div></div>';
+  } else if (s.type === 'compare') {
+    inner = '<div class="fig"><div class="cmp"><div></div><div class="hd l">' + esc(s.left) + '</div><div class="hd r">' + esc(s.right) + '</div>' +
+      s.rows.map(r => '<div class="k">' + esc(r[0]) + '</div><div class="l">' + esc(r[1]) + '</div><div class="r">' + esc(r[2]) + '</div>').join('') + '</div>' + foot(s) + '</div>';
+  } else if (s.type === 'steps') {
+    const k = s.steps.length;
+    inner = '<div class="fig"><div class="steps" style="grid-template-columns:repeat(' + k + ',1fr)">' + s.steps.map((r, i) =>
+      '<div class="step' + (s.mark === i ? ' on' : '') + '" style="height:' + Math.round(42 + 50 * i / (k - 1)) + '%">' + (s.mark === i ? '<div class="mk">' + esc(s.markText) + '</div>' : '') +
+      '<div class="no">' + esc(r[0]) + '</div><div class="nm">' + esc(r[1]) + '</div><div class="ds">' + esc(r[2]) + '</div></div>').join('') + '</div>' + foot(s) + '</div>';
+  } else if (s.type === 'timeline') {
+    const c = s.cols;
+    inner = '<div class="fig"><div class="tl">' + c.map((r, i) => '<div class="y' + (i === c.length - 1 ? ' last' : '') + '">' + esc(r[0]) + '</div>').join('') +
+      c.map(r => '<div class="a">' + esc(r[1]) + '</div>').join('') + c.map(r => '<div class="b">' + esc(r[2]) + '</div>').join('') + '</div>' + foot(s) + '</div>';
+  } else if (s.type === 'org') {
+    inner = '<div class="fig"><div class="org">' + s.boxes.map((r, i) => (i ? '<div class="ar">' + (i === 2 ? '⇄' : '→') + '</div>' : '') +
+      '<div class="bx' + (i === 2 ? ' ex' : '') + '"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span><small>' + esc(r[2]) + '</small></div>').join('') + '</div>' + foot(s) + '</div>';
+  } else {
+    inner = '<ul>' + (s.body || []).map(line).join('') + '</ul>';
+  }
+  return '<section class="' + cls + '" id="' + s.id.toLowerCase() + '"><div class="stage"><div class="label">' + esc(s.label) + '</div><h1>' + esc(s.title) + '</h1>' + inner + '<div class="pageno">' + s.id + '</div></div></section>';
+}).join('');
+const secs = [...deck.children];
+let cur = 0;
+function show(n){
+  n = Math.max(0, Math.min(secs.length - 1, n));
+  secs[n].scrollIntoView({behavior:'auto', inline:'start', block:'nearest'});
+}
+function update(){
+  const n = Math.round(deck.scrollLeft / deck.clientWidth);
+  if (n === cur && update.done) return;
+  // stop a video that is no longer on screen, start the one that is
+  if (canEmbed) {
+    const old = secs[cur] && secs[cur].querySelector('iframe'); if (old && n !== cur) old.remove();
+    const box = secs[n].querySelector('.vid');
+    if (box && !box.querySelector('iframe')) {
+      const v = SLIDES[n].video, f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + v.id + '?start=' + v.start + '&end=' + v.end + '&rel=0&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = SLIDES[n].title;
+      box.querySelector('.vbox').style.display = 'none'; box.prepend(f);
+    } else if (box) { box.querySelector('.vbox').style.display = 'none'; }
+    const ob = secs[cur] && n !== cur && secs[cur].querySelector('.vbox'); if (ob) ob.style.display = '';
+  }
+  cur = n; update.done = true;
+  document.getElementById('where').textContent = (n + 1) + ' / ' + secs.length + '　' + SLIDES[n].part;
+  document.getElementById('prog').style.width = ((n + 1) / secs.length * 100) + '%';
+}
+document.getElementById('mode').textContent = canEmbed ? '映像：埋め込み再生' : '映像：リンクで開く';
+deck.addEventListener('scroll', () => requestAnimationFrame(update));
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+addEventListener('keydown', e => {
+  if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0); if (e.key === 'End') show(secs.length - 1);
+});
+addEventListener('resize', () => show(cur));
+update();
+</script>
+</body>
+</html>
